@@ -316,4 +316,4 @@ Jedes Feature durchläuft eine feste Reihenfolge: **User Story → UX-Flow → T
 | [`23_ui_redesign_plan.md`](docs/23_ui_redesign_plan.md) / [`24_ui_redesign_tests.md`](docs/24_ui_redesign_tests.md) | Plan und Testfälle des UI-Redesigns |
 | [`26_android_smartphone_tests.md`](docs/26_android_smartphone_tests.md) | Testfälle Android-Smartphone und CI-Builds |
 
-Die ursprüngliche App-Idee steht in [`idea.md`](idea.md). Unter [`prompts/`](prompts/) liegen rollenbasierte Prompts (Product Owner, UX, Architekt, Entwickler, Tester), mit denen [`run.sh`](run.sh) die komplette Design-Pipeline durchläuft.
+Die ursprüngliche App-Idee steht in [`idea.md`](idea.md). Unter [`.claude/agents/`](.claude/agents/) liegen Claude-Code-Agents für die Rollen der Design-Pipeline (Product Owner, UX, Architekt, Entwickler, Tester).
