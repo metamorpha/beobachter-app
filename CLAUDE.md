@@ -51,7 +51,8 @@ Key design decisions:
 | Path | Purpose |
 |------|---------|
 | `idea.md` | Original app concept description |
-| `prompts/` | Role-based Claude prompts (po, ux, architect, dev, tester) |
+| `.claude/agents/` | Claude-Code-Agents je Rolle (po, ux, architect, dev, tester) |
+| `.claude/skills/` | Skills `feature` (Feature-Ablauf) und `drift-migration` |
 | `docs/` | Design pipeline artifacts (01–10) |
 | `src/` | Flutter source code |
 
@@ -214,16 +215,26 @@ All MVP features are implemented. See `docs/07_implementation.md` and `docs/08_t
 
 ## Development Pipeline
 
-The project uses a structured multi-phase design pipeline. Each phase has a role-specific prompt in `prompts/`:
+The project uses a structured multi-phase design pipeline. Each role is a Claude Code agent in `.claude/agents/`:
 
 ```
 PO Interview → Epics → User Stories → UX Review → UX Design → Arch Review → Architecture → Dev → Testing
 ```
 
-Run the full pipeline:
-```bash
-./run.sh
-```
+| Agent | Phase(n) |
+|-------|----------|
+| `po` | User Story (Schritt 1) · Abnahme (Schritt 5) |
+| `ux` | UX Review · UX Flow (Schritt 2) |
+| `architect` | Arch Review · Architektur |
+| `tester` | Testfälle (Schritt 3) · Testbericht |
+| `dev` | Implementierung (Schritt 4) |
+
+Skills in `.claude/skills/`:
+
+| Skill | Zweck |
+|-------|-------|
+| `/feature <Beschreibung>` | Steuert den Pflichtablauf (Branch → Story → UX → ggf. Architektur → Testfälle → Umsetzung → Abnahme) mit den Agents und holt die Freigaben ein |
+| `drift-migration` | Checkliste für Schemaänderungen und Migrationstests; von `architect` und `dev` vorgeladen |
 
 ## Git Workflow
 
@@ -245,4 +256,4 @@ Run the full pipeline:
 4. **Implementation** — Only after steps 1–3 are complete and confirmed.
 5. **Acceptance check** — After implementation, verify every acceptance criterion from the US and update checkboxes in the matching `docs/02_us_<epic>.md` file.
 
-**If a user asks to implement a feature directly:** check whether a User Story exists in the `docs/02_us_*.md` files. If not, write the US first and show it before writing any code.
+**If a user asks to implement a feature directly:** check whether a User Story exists in the `docs/02_us_*.md` files. If not, write the US first and show it before writing any code. The skill `/feature` runs this whole sequence with the agents.
